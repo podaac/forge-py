@@ -37,12 +37,12 @@ jobs:
       source: ${{ steps.build-outputs.outputs.source }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # Needed for proper versioning
       
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: 'pip'
@@ -55,7 +55,7 @@ jobs:
           poetry config virtualenvs.in-project true
       
       - name: Cache Poetry dependencies
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .venv
           key: poetry-${{ runner.os }}-${{ hashFiles('**/poetry.lock') }}
@@ -92,7 +92,7 @@ jobs:
           poetry version ${new_version}
 
       - name: Run Snyk as a blocking step
-        uses: snyk/actions/python@master
+        uses: snyk/actions/python@v1
         env:
             SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
@@ -104,7 +104,7 @@ jobs:
               --fail-on=all
 
       - name: Run Snyk on Python
-        uses: snyk/actions/python@master
+        uses: snyk/actions/python@v1
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
@@ -245,7 +245,7 @@ jobs:
           startsWith(github.ref, 'refs/heads/release') ||
           github.event.head_commit.message == '/deploy sit' ||
           github.event.head_commit.message == '/deploy uat'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: terraform-zip
           path: forge-py-terraform-${{ env.new_version }}.zip
@@ -267,7 +267,7 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -280,7 +280,7 @@ jobs:
           echo "SOURCE=${{ needs.build.outputs.source }}" >> $GITHUB_ENV
 
       - name: Log in to the Container registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
@@ -288,7 +288,7 @@ jobs:
 
       - name: Extract metadata (tags, labels) for Docker
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           flavor: |
@@ -298,7 +298,7 @@ jobs:
             type=raw,value=${{ env.TARGET_ENV_LOWERCASE }}
 
       - name: Build and Push Docker Image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: ./docker/lambdaDockerfileArm
