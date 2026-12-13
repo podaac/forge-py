@@ -19,7 +19,7 @@ cumulus-process = "^1.7.0"
 requests = "^2.31.0"
 netcdf4 = "^1.6.5"
 pillow = "^13.0.0"
-opencv-python-headless = "^5.1.0.95"
+opencv-python-headless = "^5.1.0"
 numpy = "^2.3.0"
 
 [tool.poetry.group.dev]
