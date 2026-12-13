@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 ### Changed
 - Bump opencv-python-headless range to ^5.1.0 (was ^4.11.0.0)
+- Bump GitHub Actions to their latest major tags (checkout v7, setup-python v7, cache v6, upload-artifact v7, docker login v4 / metadata v6 / build-push v7, add-to-project v2, github-script v9); snyk `@master` → `@v1`
 ### Deprecated
 ### Removed
 ### Fixed
