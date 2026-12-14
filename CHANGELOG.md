@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 ### Fixed
 ### Security
+- Docker image: remove build tools (gcc, gcc-c++, make) and pip, upgrade OS packages; fixes Critical/High image CVEs.
 
 
 ## [0.9.0]
