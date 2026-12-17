@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.9.0]
+## [Unreleased]
 
 ### Added
 ### Changed
@@ -13,6 +13,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 ### Fixed
 ### Security
+
+
+## [0.10.0]
+
+### Added
+### Changed
+- Bump opencv-python-headless range to ^5.1.0 (was ^4.11.0.0)
+- Poetry update for release 0.10.0 (urllib3 2.8.1, jsonpath-ng 1.18.0, pyyaml 6.0.5, platformdirs 4.15.1)
+- Bump GitHub Actions to their latest major tags (checkout v7, setup-python v7, cache v6, upload-artifact v7, docker login v4 / metadata v6 / build-push v7, add-to-project v2, github-script v9); snyk `@master` → `@v1`
+### Deprecated
+### Removed
+### Fixed
+### Security
+- Docker image: remove build tools (gcc, gcc-c++, make) and pip, upgrade OS packages; fixes Critical/High image CVEs.
 
 
 ## [0.9.0]
